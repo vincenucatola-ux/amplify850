@@ -15,6 +15,10 @@ export interface SendInput {
   text: string;
   /** RFC 8058 one-click unsubscribe headers, set by the caller per-message. */
   headers?: Record<string, string>;
+  /** Optional reply-to address (e.g. the team inbox). */
+  replyTo?: string;
+  /** Optional attachments; `content` is base64. */
+  attachments?: { filename: string; content: string }[];
 }
 
 export const DAILY_CAP_BY_PROVIDER: Record<string, number> = {
@@ -49,6 +53,8 @@ async function sendViaResend(input: SendInput): Promise<SendResult> {
       html: input.html,
       text: input.text,
       headers: input.headers,
+      ...(input.replyTo ? { reply_to: input.replyTo } : {}),
+      ...(input.attachments ? { attachments: input.attachments } : {}),
     }),
   });
 
@@ -78,6 +84,10 @@ async function sendViaBrevo(input: SendInput): Promise<SendResult> {
       htmlContent: input.html,
       textContent: input.text,
       headers: input.headers,
+      ...(input.replyTo ? { replyTo: { email: input.replyTo } } : {}),
+      ...(input.attachments
+        ? { attachment: input.attachments.map((a) => ({ name: a.filename, content: a.content })) }
+        : {}),
     }),
   });
 

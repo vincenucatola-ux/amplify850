@@ -1,6 +1,7 @@
 import { events } from "@/content";
 import { SectionHead, Button, Tag } from "@/components/ui";
 import NewsletterForm from "@/components/NewsletterForm";
+import RsvpButton from "@/components/RsvpSheet";
 
 function monthDay(dateLabel: string) {
   const match = dateLabel.match(/([A-Za-z]+)\s+(\d+)/);
@@ -42,6 +43,14 @@ export default function Events() {
                   )}
                 </div>
                 <p className="mb-3">{event.description}</p>
+                {event.rsvp && (
+                  <div className="flex flex-wrap items-center gap-3 mb-3">
+                    <RsvpButton label="RSVP" />
+                    <a href="/film-festival" className="text-maroon underline underline-offset-4 text-sm font-semibold">
+                      Event details
+                    </a>
+                  </div>
+                )}
                 {event.ticketUrl && (
                   <Button href={event.ticketUrl} variant="outline">
                     Tickets on Zeffy

@@ -152,6 +152,8 @@ export interface SiteEvent {
   /** Shows a "Free" tag on the Events page. */
   free?: boolean;
   ticketUrl?: string;
+  /** Shows the in-site RSVP button (Apple-style sheet) for this event. */
+  rsvp?: boolean;
 }
 
 export const events: SiteEvent[] = [
@@ -163,6 +165,8 @@ export const events: SiteEvent[] = [
     time: "12 PM – 3 PM",
     location: "Challenger Learning Center",
     confirmed: true,
+    free: true,
+    rsvp: true,
     description:
       "A film festival built on student submissions, screening work from students across Leon County.",
   },

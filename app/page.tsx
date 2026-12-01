@@ -1,6 +1,7 @@
 import { hero, yearlyCause, events, donate } from "@/content";
 import { Button, SectionHead, Card, Tag } from "@/components/ui";
 import NewsletterForm from "@/components/NewsletterForm";
+import RsvpButton from "@/components/RsvpSheet";
 
 export default function Home() {
   const nextEvent = events.find((e) => e.confirmed) ?? events[0];
@@ -40,6 +41,11 @@ export default function Home() {
               <span className="text-sm text-ink uppercase tracking-wide">
                 {nextEvent.title}
               </span>
+              {nextEvent.rsvp && (
+                <div className="mt-4">
+                  <RsvpButton label="RSVP: it's free" />
+                </div>
+              )}
             </div>
           </div>
         </div>

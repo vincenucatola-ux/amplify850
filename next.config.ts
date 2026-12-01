@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
         destination: "https://www.amplify850.org/:path*",
         permanent: true,
       },
+      // Short link for flyers / QR code: opens the RSVP sheet directly.
+      { source: "/rsvp", destination: "/film-festival?rsvp=1", permanent: false },
     ];
   },
 };
